@@ -8,8 +8,8 @@ This is a rough guide to getting up and running with the [blinkt LED light strip
 The blinkt LED Light strip is designed to slot onto the 40 pin header on the raspberry pi 3 or pi 0. 
 The diagram below shows what pins are active on the LED strip and how they relate to the pins on a Raspberry pi.
 
-![IoT Main Image](/SRUK-IoT-Meetup/assets/blob/master/images/iot-main.png)
-
+![IoT Main Image](/SRUK-IoT-Meetup/assets/blob/master/images/pinout-blinkt.png)
+ 
 
 In your working directory you can get all content we will be using by cloning from the Meetup2 repo.
 One way is to create an SRUK IOT directory then clone the repo you want. So from the command line do:
