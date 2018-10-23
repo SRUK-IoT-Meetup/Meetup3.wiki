@@ -25,11 +25,12 @@ Get your kit setup on your desk. You should have a power supply, blinkt light, r
 
 ### Take First Steps
 
-Identify the active pins that your setup will use. There should be a +ve, -ve, clock pin and data pin.
-Run a program which will blink a light.
-Learn the basics of how the microcontroller feeds data along a pin which gets latched and input via the clock pin.
-Learn about other protocols that are typically used on microcontrollers such as SPI, and I2C (pronounced 'Eye squared C'.
-Understand why we do this.
+For this we will be looking at:
+1  Identify the active pins that your setup will use. There should be a +ve, -ve, clock pin and data pin.
+2  Run a program which will blink a light.
+3  Learn the basics of how the micro controller feeds data along a pin which gets latched and input via the clock pin.
+4  Learn about other protocols that are typically used on micro controllers such as SPI, and I2C (pronounced 'Eye squared C'.
+5  Understand why we do this.
 
 Find out [more here](https://github.com/SRUK-IoT-Meetup/Meetup3/wiki/Taking-First-Steps)
 
