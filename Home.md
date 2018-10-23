@@ -10,8 +10,7 @@ This details what we will try and cover in our second Internet of Things meetup.
 This meetup is all about 1 wire bus protocols in micro controllers. We will look at the Blinkt LED light strip.
 It uses 2 wires to control many LED lights.
 
-The Wiki is all about why we need to use bus protocols on micro controllers. I'll not have time (or in depth knowledge) to go through the many bus protocols at can be used. But by picking a basic one that is used to control simple lights we can see why they are so important and why they are used - I believe this should be about learning and sharing
-in the initial stages. For this month here is the proposal:
+The Wiki is all about why we need to use bus protocols on micro controllers. I'll not have time (or in depth knowledge) to go through the many bus protocols at can be used. But by picking a basic one that is used to control simple lights we can see why they are so important and why they are used - I believe this should be about learning and sharing - in the initial stages. For this month here is the proposal:
 
 
 ### Get Setup
@@ -26,19 +25,18 @@ Get your kit setup on your desk. You should have a power supply, blinkt light, r
 
 ### Take First Steps
 
-Get your gitrepo setup.
+Identify the active pins that your setup will use. There should be a +ve, -ve, clock pin and data pin.
 Run a program which will blink a light.
-Learn what GPIO is.
-Learn about a LED.
-Learn about color coding on resistors.
+Learn the basics of how the microcontroller feeds data along a pin which gets latched and input via the clock pin.
+Learn about other protocols that are typically used on microcontrollers such as SPI, and I2C (pronounced 'Eye squared C'.
+Understand why we do this.
 
-Find out [more here](https://github.com/SRUK-IoT-Meetup/Meetup2/wiki/Taking-First-Steps)
+Find out [more here](https://github.com/SRUK-IoT-Meetup/Meetup3/wiki/Taking-First-Steps)
+
 
 ## What We Will Cover
 
-The main thing for this month is learning about pull up and pull down resistors.
-Connecting them to a circuit. What they are for. The big take away is to learn about how not to damage circuits
-and what a short circuit is. Go [here](https://github.com/SRUK-IoT-Meetup/Meetup2/wiki/What-We-Will-Cover) for more details.
+The main thing for this month is learning about hopefully using a library that implements a protocol for you which you will use to exploit the LED strip. There are a limited number of pin's that you can control on a microcontroller - so when you need to control many things using a bus protocol allows you to take advantage of using fewer pins to control many things. Go [here](https://github.com/SRUK-IoT-Meetup/Meetup2/wiki/What-We-Will-Cover) for more details.
 
 
 ## Micro Controllers
@@ -46,7 +44,6 @@ and what a short circuit is. Go [here](https://github.com/SRUK-IoT-Meetup/Meetup
 We are using 4 different types of micro controllers and miniature computers. 
 * The [Raspberry Pi](https://www.raspberrypi.org/) version 3 and zero(W).
 * The ARM [Mbed](https://account.mbed.com)
-* Samsung [TizenRT](https://www.artik.io/)
 * [Micropython](https://micropython.org/) micro controller.
 
  
