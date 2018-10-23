@@ -10,6 +10,14 @@ The diagram below shows what pins are active on the LED strip and how they relat
 
 ![IoT Main Image](/SRUK-IoT-Meetup/assets/blob/master/images/pinout-blinkt.png)
  
+In essence the working pins on this board are pin 4, 6, 16 and 18 where:
+*  pin 4 = 5vdc
+*  pin 6 = ground
+*  ping 16 = data
+*  ping 18 = clock
+
+You will notice that the pins are numbered from 1 to 40 starting from top left, then down to bottom right. There is also another numbering scheme (called BCM) which shows the logical number that is used to identify pins internally to the chip, in this case 'broadcom' pinouts.
+
 
 In your working directory you can get all content we will be using by cloning from the Meetup2 repo.
 One way is to create an SRUK IOT directory then clone the repo you want. So from the command line do:
