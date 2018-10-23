@@ -13,14 +13,14 @@ It uses 2 wires to control many LED lights.
 The Wiki is all about why we need to use bus protocols on micro controllers. I'll not have time (or in depth knowledge) to go through the many bus protocols at can be used. But by picking a basic one that is used to control simple lights we can see why they are so important and why they are used - I believe this should be about learning and sharing - in the initial stages. For this month here is the proposal:
 
 
-### Get Setup
+### Getting Setup
 
 Get a Blinkt light strip, understand the configuration, wiring of the pin's and how it can connect to a device. We are targeting 3.
 * Raspberry Pi
 * mbed from ARM
 * Micropython from Micropython
 
-Get your kit setup on your desk. You should have a power supply, blinkt light, raspberry pi 3, zero, micropython, or mbed board.
+Get your kit setup on your desk. You should have a power supply, blinkt light, raspberry pi 3, zero, micropython, or mbed board. Find out [details here](https://github.com/SRUK-IoT-Meetup/Meetup3/wiki/Getting-Setup)
 
 
 ### Take First Steps
