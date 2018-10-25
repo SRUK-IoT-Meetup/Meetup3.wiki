@@ -49,42 +49,6 @@ exposes a drive where you can copy files to as a USB mass storage device. Restar
 the reset pins. You can go directly to an example [here](https://os.mbed.com/users/simon/code/HelloWorld/docs/03c191369089/main_8cpp_source.html)
 
 
-### For Micropython Light Blinking
-
-The pyboard looks different to other controllers it's show below:
-
-![pyboard](https://github.com/SRUK-IoT-Meetup/assets/blob/master/photos/pyboard_usb_micro.jpg)
-
-The Micropython board also exposes a USB mass storage device when plugged into your computer. This time
-you will need to drag and drop ( or copy ) your python files onto the mass storage device and reset the device
-to run the program. There are 3 basic steps to get your device up and running which are far better explained 
-on the micropython web site which are:
-
-1.   [Connecting ](http://docs.micropython.org/en/v1.9.3/pyboard/pyboard/tutorial/script.html) the pyboard and interfacing to it and it's file system
-2.   [Getting the python interpreter prompt](http://docs.micropython.org/en/v1.9.3/pyboard/pyboard/tutorial/repl.html) (REPL) over your USB connection.
-3.   [Turning on](http://docs.micropython.org/en/v1.9.3/pyboard/pyboard/tutorial/leds.html) lights and basic concepts.
-
-If this is too much work. You can simple copy this code to your main.py on your Micropython board which is
-typically on Linux within directory /media/your-directory/PYBFLASH/ then press the reset button on your device.
-
-```code
-
-# main.py -- put your code here!
-# This program will make the LED lights flash on your microcontroller
-# board. This works with 1st and 2nd Generation boards.
-
-led1 = pyb.LED(1)
-led2 = pyb.LED(2)
-led3 = pyb.LED(3)
-while True:
-    led1.toggle()
-    pyb.delay(1000)
-    led2.toggle()
-    pyb.delay(1000)
-    led3.toggle()
-    pyb.delay(1000)
-
-```
 
 
 ### For Raspberry Pi Blinkt
