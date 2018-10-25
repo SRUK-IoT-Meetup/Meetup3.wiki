@@ -46,8 +46,56 @@ See if you can connect up the blinkt light to one of the microcontrollers?
 The embed uses an [oline compiler](https://account.mbed.com/). Once you have created an account on the mbed web site there should already be a hello world program. The program should look exactly like:
 Use your GUI to compile the code in the cloud, then save the binary onto the mass storage device. The mbed
 exposes a drive where you can copy files to as a USB mass storage device. Restart your board by pressing
-the reset pins. You can go directly to an example [here](https://os.mbed.com/users/simon/code/HelloWorld/docs/03c191369089/main_8cpp_source.html)
+the reset pins. You can go directly to an example [here](https://os.mbed.com/users/AlanRager/code/apa102/docs/tip/classapa102.html)
 
+This code is also in the mbed folder for completeness and called apa102.cpp. The correct way to run the program is via the on-line compiler, but you can study it here:
+
+``` code
+
+#include "mbed.h"
+#include "apa102.h"
+ 
+#define STRIP_LENGTH 32
+ 
+apa102 mystrip(p9, p10, STRIP_LENGTH);
+ 
+int dir=1, level=10;
+int rainbow[] = {0xff00ff,0xff00cc,0xff0099,0xff0066,0xff0033,0xff0000,0xff3300,0xff6600,
+                 0xff9900,0xffcc00,0xffff00,0xccff00,0x99ff00,0x66ff00,0x33ff00,0x00ff00,
+                 0x00ff33,0x00ff66,0x00ff99,0x00ffcc,0x00ffff,0x00ccff,0x0099ff,0x0066ff,
+                 0x0033ff,0x0000ff,0x3300ff,0x6600ff,0x9900ff,0xcc00ff,0x9900ff,0x6600ff
+                };
+              
+void move(void){
+    int temp = rainbow[31];
+    for (int x = (STRIP_LENGTH - 1) ; x > 0 ; x--) rainbow[x] = rainbow[x - 1];
+    rainbow[0] = temp;
+}    
+ 
+void pulse(void){
+    if(dir)
+      {
+      mystrip.level(level+=2);
+      if(level >= 100)dir = 0;
+      }
+    else if(!dir)
+    {
+    mystrip.level(level--);
+    if(level <= 5)dir = 1;    
+    }
+}
+       
+int main() {
+    mystrip.level(level);
+    while(1)
+      {
+      move();
+      pulse();
+      mystrip.post(rainbow);
+      wait_ms(100);
+      }
+}
+```
 
 
 
