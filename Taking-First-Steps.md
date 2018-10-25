@@ -44,21 +44,6 @@ See if you can connect up the blinkt light to one of the microcontrollers?
 ### For Mbed Light Blinking
 
 The embed uses an [oline compiler](https://account.mbed.com/). Once you have created an account on the mbed web site there should already be a hello world program. The program should look exactly like:
-
-```code
-#include "mbed.h"
- 
-DigitalOut myled(LED1);
- 
-int main() {
-    while(1) {
-        myled = 1;
-        wait(0.2);
-        myled = 0;
-        wait(0.2);
-    }
-}
-```
 Use your GUI to compile the code in the cloud, then save the binary onto the mass storage device. The mbed
 exposes a drive where you can copy files to as a USB mass storage device. Restart your board by pressing
 the reset pins. You can go directly to an example [here](https://os.mbed.com/users/simon/code/HelloWorld/docs/03c191369089/main_8cpp_source.html)
@@ -102,23 +87,49 @@ while True:
 ```
 
 
-### For ARTIK Light Blinking
+### For Raspberry Pi Blinkt
 
-The ARTIK board by our very own Samsung is similar in many ways to other micro controllers in look. It is mounted
-on a dev board to provide access to the module - which is quite small. The board we are using is running TizenRT
-which is a cut down Linux like real time OS. The picture shows the position of on board test switches and LED 
-lights.
-The board looks like:
+The Raspberry Pi is a full blown Linux computer. Hence the simplest way to get your light working is to follow the official blinkt light [tutorial here](https://github.com/pimoroni/blinkt).
 
-![artik board](https://github.com/SRUK-IoT-Meetup/assets/blob/master/photos/a053-board-reference-led-test.jpg)
+There is an example program called rgb.py which is part of the examples in the pimoroni github repo and copied for people who want to follow this demo from start to finish without context switching. This program will be in the python directory. From the code you can see:
 
-To run this demo requires many steps which are fully documented on the Artik website. In this case it's better
-to just link to the Artik documentation, which you can [find here](https://developer.artik.io/documentation/artik-05x/tutorials/blink-an-led.html)
+``` code
+
+#!/usr/bin/env python
+
+import sys
+import blinkt
+
+def usage():
+    print('Usage: {} <r> <g> <b>'.format(sys.argv[0]))
+    sys.exit(1)
+
+if len(sys.argv) != 4:
+    usage()
+
+# Exit if non integer value. int() will raise a ValueError
+try:
+    r, g, b = [int(x) for x in sys.argv[1:]]
+except ValueError:
+    usage()
+
+# Exit if any of r, g, b are greater than 255
+if max(r, g, b) > 255:
+    usage()
+
+print('Setting Blinkt to {r},{g},{b}'.format(r=r, g=g, b=b))
+
+blinkt.set_clear_on_exit(False)
+blinkt.set_all(r, g, b)
+blinkt.show()
 
 
-### For Raspberry Pi Light Blinking
+```
+The program takes 3 integer values on the command line to set the RGB value of the light.
+The blinkt library  has a set_all method which sets all pixels of the light taking the RGB values.
 
-The Raspberry Pi is a full blown Linux computer. Hence there is no real equivalent for flashing a demo light.
-The abundance of resource for this platform are far superior than what we could achieve here. And for that
-fact we will simply point the user to the Raspberry Pi 'hello world' example to get up and running!
-The Raspberry Pi [Hello World](https://projects.raspberrypi.org/en/projects/demo-programs)
+To run the program from your terminal do:
+
+    /$  python rgb.py  255 255 255
+
+This should set all pixels to white.
