@@ -16,51 +16,30 @@ In essence the working pins on this board are pin 4, 6, 16 and 18 where:
 *  ping 16 = data
 *  ping 18 = clock
 
-You will notice that the pins are numbered from 1 to 40 starting from top left, then down to bottom right. There is also another numbering scheme (called BCM) which shows the logical number that is used to identify pins internally to the chip, in this case 'broadcom' pinouts.
+You will notice that the pins are numbered from 1 to 40 starting from top left, then down to bottom right. There is also another numbering scheme (called BCM) which shows the logical number that is used to identify pins internally to the chip, in this case 'broadcom' pinouts. It's important to know that your program will probably refer to the BCM pin numbers, but they will physically (in most cases) map to a different pin number.
 
+This information is on line [here](https://pinout.xyz/pinout/blinkt#) and better presented than what I can achieve!
 
-In your working directory you can get all content we will be using by cloning from the Meetup2 repo.
+In your working directory you can get all content we will be using by cloning from the Meetup3 repo.
 One way is to create an SRUK IOT directory then clone the repo you want. So from the command line do:
 
 ```shell
 
    $ mkdir sruk-iot-meetup
    $ cd sruk-iot-meetup
-   $ git clone https://github.com/SRUK-IoT-Meetup/Meetup2.git
+   $ git clone https://github.com/SRUK-IoT-Meetup/Meetup3.git
 
 ```
 
-## Learn About LED's
+## Connect Your Blinkt
 
-We will be using small low powered [LED lights](https://en.wikipedia.org/wiki/Light-emitting_diode).
-They are low power light emitting diodes. Simple fact is that being a diode it conducts in one direction.
-This means that if you supply from a power supply with low impedance you will get high current!!!
+We will be using small low powered blinkt light. They are high light output LED's. Each light can be set to an intensity from 0-10 and an RGB value from 0-255. There are 8 LED lights on each strip.
 
-See if you can learn what side is +ve and what side is -ve with our Diode?
-
-
-## Learn About GPIO
-
-Each micro controller has a row of pins where you can connect to your bread board or directly with our
-jumper cables. Your program will control each pin to perform a function. For example the mbed has [this pin configuration](https://os.mbed.com/users/fraserphillips/notebook/mbed-gpio-pin-table/). The pins are called
-GPIO pins. General Purpose Input & Output.
-
-Use Google to find out the pin configuration of the micro controller that you have.
-
-## Color Codding Resistors
-
-As mentioned previously, you will need to use a resistor to limit the current flow in your simple LED
-light. Resistors have color bands to represent it's impedance measured in Ohms.
-The chart shows how to measure the impedance of resistors. 
-
-![resistor color chart](https://github.com/SRUK-IoT-Meetup/assets/blob/master/images/resistor_4_band_code.gif)
+See if you can connect up the blinkt light to one of the microcontrollers?
 
 
 ## Run a Program to Blink a Light
 
-The hello world of micro controllers is to make a light blink on the board. Normally each board will have a
-small light that you can control. The idea is to get a program onto your micro controller that can make the light
-turn on. Thus proving the basics are working with your device.
 
 ### For Mbed Light Blinking
 
